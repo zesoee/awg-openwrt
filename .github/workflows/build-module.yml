@@ -74,7 +74,12 @@ jobs:
     needs: generate-config
     strategy:
       matrix:
-        build_env: ${{ fromJson(needs.generate-config.outputs.job-config) }}
+        build_env: 
+          - tag: "25.12.1"
+            pkgarch: "x86_64"
+            target: "x86"
+            subtarget: "64"
+            vermagic: "0413601b1c3f0490e17f340fe09229ea"
       fail-fast: false
 
     steps:
